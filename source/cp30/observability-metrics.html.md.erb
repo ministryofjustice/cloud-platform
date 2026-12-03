@@ -37,8 +37,7 @@ and query through AMG.
 ![CP3 platform metrics target-state architecture](https://github.com/ministryofjustice/cloud-platform/blob/main/architecture/container-platform/diagrams/observability-metrics.drawio.png?raw=true)
 
 The diagram shows the target state: per-BU AMP workspaces in each BU account,
-tier-split AMG workspaces (live, non-live, and a feature-flagged development
-workspace) each scoped to its own tier's data sources, cross-account query
+tier-split AMG workspaces (live and non-live) each scoped to its own tier's data sources, cross-account query
 roles, and dashboards-as-code through a GitHub Actions pipeline. Some of this
 is still being delivered (per-BU AMP workspaces and the tier split are tracked
 under [#8235](https://github.com/ministryofjustice/cloud-platform/issues/8235)
@@ -75,6 +74,17 @@ a Grafana data source. Business-unit metric isolation and the fleet-wide
 platform-team view are configured in the Grafana layer. Dashboards, BU
 isolation, and the per-BU AMP workspace topology are covered by their own
 tickets and are out of scope for this page.
+
+AMG is split into two workspaces, `cloud-platform-nonlive` (Edit permitted, for
+dashboard development) and `cloud-platform-live` (Viewer-only). Each carries only
+its tier's data sources, one per business unit. There is no standing
+development workspace; Grafana for ephemeral dev and test clusters is tracked in
+[#8699](https://github.com/ministryofjustice/cloud-platform/issues/8699).
+
+AMP and AMG are enabled per BU and per tier with the `amp_enabled` and
+`grafana_enabled` flags in `business-units.json`. Enable AMP first and apply,
+then enable AMG in a subsequent apply. See
+[Adding a New Business Unit](adding-a-new-business-unit.html).
 
 ### What is scraped
 

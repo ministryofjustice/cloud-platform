@@ -204,8 +204,8 @@ Both Option A and Option D will be deployed on the PoC cluster:
 ## Account Placement
 
 > **Updated 2026-10-03 (cloud-platform#8235, #8560):** AMG is split into
-> **separate live and non-live workspaces**, each in its own account, plus a
-> feature-flagged workspace for ephemeral development clusters. This supersedes
+> **separate live and non-live workspaces**, each in its own account. The standing
+> `cloud-platform-development` workspace has been removed. This supersedes
 > the earlier single-workspace decision (retained below under
 > "Considered and discounted"). The dedicated-Observability-account proposal
 > remains discounted for the reasons given under "Superseded proposal".
@@ -216,13 +216,13 @@ Amazon Managed Grafana (AMG) is deployed as **separate workspaces per tier**, ea
 |-----------|---------|--------------|--------|
 | AMG non-live | `cloud-platform-nonlive` | non-live BU AMP + CloudWatch only | **Edit** permitted (dashboard authoring) |
 | AMG live | `cloud-platform-live` | live BU AMP + CloudWatch only | **Viewer-only** (production) |
-| AMG development | `cloud-platform-development` | ephemeral dev clusters' AMP | feature-flagged for dev clusters |
 
 **Rationale for the split (cloud-platform#8560):**
 - **Edit vs. read-only.** BU engineers need Edit access to author dashboards. The non-live workspace permits Edit for development; the live workspace stays Viewer-only, so production dashboards cannot be inadvertently changed in the UI. This resolves the dashboard-authoring friction without fine-grained per-viewer permissions.
 - **Blast radius.** A single shared workspace means one bad change or outage affects every tier and BU at once. Separate workspaces limit the impact of an AMG change to a single tier, matching the pattern used for other platform services (for example the Argo CD hub split).
 - **Simpler data-source config.** Each workspace carries only its tier's data sources — one data source per BU per workspace instead of two.
-- **Development workspace** is feature-flagged for ephemeral dev clusters, consistent with the dev-cluster philosophy. Its lifecycle (a standing workspace connected to ephemeral AMP data sources vs. an ephemeral workspace) is an open decision on cloud-platform#8560.
+- **No standing development workspace.** The `cloud-platform-development` AMG workspace was decommissioned once live/non-live were established. Grafana access for ephemeral dev/test clusters is tracked in cloud-platform#8699.
+- **Per-BU feature flags.** AMP and AMG are enabled per BU and tier via `amp_enabled` and `grafana_enabled` in `business-units.json`. AMP is enabled and applied first, then AMG in a subsequent apply.
 
 A separate **dedicated Observability account** remains rejected (see "Superseded proposal"): app teams receive only read-only dashboard access, so the isolation it would provide is not warranted, and it adds account-management overhead for a visualisation layer. The tier workspaces therefore live in the existing per-tier accounts, which the platform team already manages.
 

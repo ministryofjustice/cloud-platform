@@ -43,6 +43,8 @@ PR example for MP VPC Endpoints Route53 RAM Share: [modernisation-platform#13516
 
 Add both new accounts to [terraform/environments/cloud-platform/accounts.json](https://github.com/ministryofjustice/modernisation-platform-environments/blob/main/terraform/environments/cloud-platform/accounts.json) in the modernisation-platform-environments repository.
 
+Also add the BU to [terraform/environments/cloud-platform/business-units.json](https://github.com/ministryofjustice/modernisation-platform-environments/blob/main/terraform/environments/cloud-platform/business-units.json), the source of truth for BU-to-group-to-AMP mappings used by Grafana and Argo CD. Set `parent_group` to the BU's top-level GitHub group, set `amp_workspace_aliases` for `live` and `nonlive`, and leave `amp_enabled` and `grafana_enabled` as `false` for both tiers. They are switched on in Steps 14 and 15.
+
 **Step 4: Create the Terraform Workspace**
 
 The workspace is created automatically in the `container-platform-bu` application folder. Because Terraform is run from the `cloud-platform` application folder, create the workspace there as well.
@@ -121,4 +123,15 @@ This change should include:
 
 PR example: [container-platform-environments#10](https://github.com/ministryofjustice/container-platform-environments/pull/10)
 
+**Step 14: Enable AMP for the New BU**
 
+AMP (metrics collection) and AMG (Grafana) are feature-flagged per BU and per tier in `business-units.json`. They must be enabled in two separate applies, because Grafana data sources can only be created once the BU's AMP workspaces and cross-account query roles exist.
+
+Once the BU clusters are built (Step 12), set `amp_enabled` to `true` for the tier(s) being onboarded (`live` and/or `nonlive`) and leave `grafana_enabled` as `false`. Raise the PR, merge it, and let the pipeline apply successfully before moving on.
+
+**Step 15: Enable AMG for the New BU**
+
+In a subsequent PR, set `grafana_enabled` to `true` for the same tier(s) in `business-units.json`. Merge it and let the pipeline apply. This adds the BU's data sources to the tier's AMG workspace (`cloud-platform-nonlive` or `cloud-platform-live`) and the group mappings for the BU's `parent_group`.
+
+>*NOTE* <br>
+>Do not enable `grafana_enabled` in the same PR as `amp_enabled`; the apply will fail because the AMP workspaces and query roles do not exist yet.
