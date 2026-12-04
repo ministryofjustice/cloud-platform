@@ -7,7 +7,7 @@
         <mxCell id="title" value="CP3 Platform Metrics — target state" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;" parent="1" vertex="1">
           <mxGeometry x="40" y="20" width="800" height="30" as="geometry" />
         </mxCell>
-        <mxCell id="subtitle" value="Per-BU AMP in BU accounts · tier-split AMG (live / non-live / dev) · dashboards-as-code via GitHub Actions" style="text;html=1;fontSize=12;fontColor=#555555;align=left;" parent="1" vertex="1">
+        <mxCell id="subtitle" value="Per-BU AMP in BU accounts · tier-split AMG (live / non-live) · dashboards-as-code via GitHub Actions" style="text;html=1;fontSize=12;fontColor=#555555;align=left;" parent="1" vertex="1">
           <mxGeometry x="40" y="48" width="900" height="20" as="geometry" />
         </mxCell>
         <mxCell id="buNonlive" value="BU account — non-live (one per BU)" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grpIconSize=0;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;fontColor=#00A4A6;align=left;spacingLeft=24;" parent="1" vertex="1">
@@ -88,11 +88,8 @@
         <mxCell id="eQL" value="query (assume-role, SigV4)" style="endArrow=block;html=1;strokeColor=#8C4FFF;fontSize=9;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="roleL" target="amgL" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="acctDev" value="cloud-platform-development account" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=11;fontStyle=1;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grpIconSize=0;strokeColor=#7D8998;fillColor=none;verticalAlign=top;fontColor=#5A6572;align=left;spacingLeft=24;dashed=1;" parent="1" vertex="1">
-          <mxGeometry x="650" y="610" width="520" height="130" as="geometry" />
-        </mxCell>
-        <mxCell id="amgDevDetail" value="Serves ephemeral dev clusters&#39; metrics for validation (#8560).&lt;br&gt;Lifecycle (standing-with-ephemeral-data-sources vs. ephemeral workspace) is an open decision on #8560." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B0BEC5;fontSize=9;align=left;spacingLeft=6;verticalAlign=middle;dashed=1;" parent="1" vertex="1">
-          <mxGeometry x="770" y="645" width="380" height="60" as="geometry" />
+        <mxCell id="devNote" value="&lt;b&gt;No standing development AMG workspace.&lt;/b&gt;&lt;br&gt;The cloud-platform-development workspace was decommissioned once live/non-live were established (#8560).&lt;br&gt;Grafana access for ephemeral dev/test clusters is tracked in #8699." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B0BEC5;fontSize=9;fontColor=#5A6572;align=left;spacingLeft=6;verticalAlign=middle;dashed=1;" parent="1" vertex="1">
+          <mxGeometry x="650" y="610" width="520" height="60" as="geometry" />
         </mxCell>
         <mxCell id="dacBox" value="Dashboards-as-code" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F6F8FA;strokeColor=#24292E;verticalAlign=top;fontStyle=1;fontSize=12;spacingTop=6;" parent="1" vertex="1">
           <mxGeometry x="1210" y="90" width="340" height="300" as="geometry" />
@@ -120,10 +117,10 @@
         <mxCell id="eDacL" value="applies to live" style="endArrow=block;html=1;strokeColor=#2088FF;fontSize=8;dashed=1;" parent="1" source="dac4" target="amgLDetail" edge="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="accessBox" value="BU access model (#8558)&#xa;BU-parent GitHub team → IdC group.&#xa;Source of truth: consolidated business-units.json,&#xa;shared with the ArgoCD access model (#8548).&#xa;New sub-teams need no platform-team change." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#C9A227;fontSize=9;align=left;spacingLeft=6;verticalAlign=top;spacingTop=6;" parent="1" vertex="1">
-          <mxGeometry x="1200" y="410" width="360" height="90" as="geometry" />
+        <mxCell id="accessBox" value="BU access model (#8558)&#xa;BU-parent GitHub team → IdC group.&#xa;Source of truth: consolidated business-units.json,&#xa;shared with the ArgoCD access model (#8548).&#xa;New sub-teams need no platform-team change.&#xa;Per-BU, per-tier flags: amp_enabled, then grafana_enabled&#xa;(separate applies — AMG data sources need AMP + query roles first)." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#C9A227;fontSize=9;align=left;spacingLeft=6;verticalAlign=top;spacingTop=6;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="410" width="360" height="110" as="geometry" />
         </mxCell>
-        <mxCell id="roles" value="Platform engineers → ADMIN&#xa;BU app engineers → Viewer (folder-scoped)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEA;strokeColor=#C9A227;fontSize=9;align=left;spacingLeft=6;" parent="1" vertex="1">
+        <mxCell id="roles" value="Platform engineers → Admin&#xa;BU app engineers → Edit in non-live / Viewer in live (folder-scoped)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEA;strokeColor=#C9A227;fontSize=9;align=left;spacingLeft=6;" parent="1" vertex="1">
           <mxGeometry x="1200" y="630" width="300" height="44" as="geometry" />
         </mxCell>
         <mxCell id="eIdcRoles" style="endArrow=block;html=1;strokeColor=#303F9F;" parent="1" target="roles" edge="1">
@@ -158,9 +155,6 @@
         </mxCell>
         <mxCell id="09pjcizWTHS62dZZYC-W-28" value="Amazon Managed Grafana&lt;br&gt;&lt;i&gt;(Edit permitted)&lt;/i&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_service_for_grafana;" parent="1" vertex="1">
           <mxGeometry x="700" y="124" width="60" height="60" as="geometry" />
-        </mxCell>
-        <mxCell id="rFLvGMAA2DoA3_OLH391-1" value="Amazon Managed Grafana&lt;br&gt;&lt;i&gt;(Development)&lt;/i&gt;" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_service_for_grafana;" vertex="1" parent="1">
-          <mxGeometry x="700" y="645" width="60" height="60" as="geometry" />
         </mxCell>
         <mxCell id="rFLvGMAA2DoA3_OLH391-2" value="IAM Identity Center" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=12;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.single_sign_on;" vertex="1" parent="1">
           <mxGeometry x="1310" y="540" width="50" height="50" as="geometry" />
