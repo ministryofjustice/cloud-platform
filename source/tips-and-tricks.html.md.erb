@@ -178,3 +178,13 @@ Note: Turning off these rules completely will reduce the effectiveness of ModSec
 User PRs in `cloud-platform-environments` can fail with a HTTP 404 in the `annotation-check` if a repository is Internal.
 
 Check with the user if the repository really needs to be Internal. If so, grant access to the **Cloud Platform Actions** GitHub App. Go to [cloud-platform-environments/settings/installations](https://github.com/ministryofjustice/cloud-platform-environments/settings/installations), select Configure next to the Cloud Platform Actions app, select the user repository that access is needed to and check that at least Read access is selcted, and hit Update Access.
+
+## Known Error Message: `Hostname/IP does not match certificate's altnames`
+
+The following message appears in the ingress controller logs:
+
+```text
+Hostname/IP does not match certificate's altnames: Host: <domain name>. is not in the cert's altnames: DNS:*.apps.cloud-platform.service.justice.gov.uk, DNS:*.apps.live-1.cloud-platform.service.justice.gov.uk, DNS:*.apps.live.c...
+```
+
+This error can cause confusion if users are experiencing certificate errors., However, the error comes out in normal running, so the Cloud Platform team agreed to ignore it on CP2.
