@@ -177,7 +177,7 @@ Note: Turning off these rules completely will reduce the effectiveness of ModSec
 
 User PRs in `cloud-platform-environments` can fail with a HTTP 404 in the `annotation-check` if a repository is Internal.
 
-Check with the user if the repository really needs to be Internal. If so, grant access to the **Cloud Platform Actions** GitHub App. Go to [cloud-platform-environments/settings/installations](https://github.com/ministryofjustice/cloud-platform-environments/settings/installations), select Configure next to the Cloud Platform Actions app, select the user repository that access is needed to and check that at least Read access is selcted, and hit Update Access.
+Check with the user if the repository really needs to be Internal. If so, grant access to the **Cloud Platform Actions** GitHub App. Ask the application team to add their repository to the locals file [here](https://github.com/ministryofjustice/developer-experience-github-management/blob/main/terraform/organisations/ministryofjustice/app-install-cloud-platform-actions.tf) and advise the user to raise a pr with #ask-developer-experience
 
 ## Known Error Message: `Hostname/IP does not match certificate's altnames`
 
