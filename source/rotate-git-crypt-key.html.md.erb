@@ -1,7 +1,7 @@
 ---
 title: Git-crypt
 weight: 75
-last_reviewed_on: 2025-11-14
+last_reviewed_on: 2026-12-30
 review_in: 12 months
 ---
 
@@ -107,11 +107,24 @@ cat git-crypt-users | xargs -I{} git-crypt add-gpg-user -n --trusted {}
 
 - At this point, your git index will have a number of pending changes, do not commit them yet.
 
-#### 6.  Re-encrypt all the secrets: the list of secrets was extracted in `git-crypt-files` (see step 2. above). Since the master encryption key is being rotated, all of the secrets that have been encrypted with it *must* be rotated. Once finished, you can add the files to the index
+#### 6.  Re-encrypt all the secrets: the list of secrets was extracted in `git-crypt-files` (see step 3. above). Since the master encryption key is being rotated, all of the secrets that have been encrypted with it *must* be rotated. Once finished, you can add the files to the index
 
 ```
-cat git-crypt-files | xargs git add
+git add --renormalize $(cat git-crypt-files)
+git add -A .git-crypt
 ```
+
+- The `--renormalize` flag is required. The working tree files are unchanged plaintext, so a plain `git add` sees no change (same size and modification time), skips the `git-crypt` clean filter and leaves the files encrypted with the **old** key. The new key then cannot decrypt them and anyone unlocking gets `git-crypt: error: encrypted file has been tampered with!`.
+
+- Check that every file was re-encrypted: each file must now differ from the version on `main`. Any line reporting `UNCHANGED` means that file was not re-encrypted.
+
+```
+for f in $(cat git-crypt-files); do
+  [ "$(git rev-parse :$f)" != "$(git rev-parse main:$f)" ] && echo "re-encrypted: $f" || echo "UNCHANGED: $f"
+done
+```
+
+- Do not add `git-crypt-files` or `git-crypt-users` to the index, and delete them once the rotation is committed.
 
 #### 7. Commit your changes. One way to check that the files in the git index are properly encrypted before you commit your changes is like so:
 
@@ -128,5 +141,11 @@ git show HEAD:<path-to-file>
 - where `<path-to-file>` is either absolute from the base of the git repo or relative (eg.: `git show:./my-secret-file.yaml`)
 
 - You should see a binary output which begins with `^@GITCRYPT^@`.
+
+- Also check that the new key can decrypt what you have staged. This must print the start of the plaintext, not a `git-crypt: error` message:
+
+```
+git show :<path-to-file> | git-crypt smudge | head -c 20
+```
 
 Note: If you need to `checkout` an older commit, branch, tag etc., make sure to `git-crypt lock` your repository beforehand in order to avoid a broken local working directory. Once you've locked and checked out the desired revision, you can `git-crypt unlock`.
